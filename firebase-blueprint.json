@@ -1,0 +1,147 @@
+{
+  "entities": {
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Personal finance income or expense entry tied to a specific wallet account (BCA, Mandiri Tabungan, or Cash) and budget category.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the owner."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["INCOME", "EXPENSE"],
+          "description": "Whether the transaction is an inflow or outflow."
+        },
+        "account": {
+          "type": "string",
+          "enum": ["BCA", "MANDIRI", "CASH"],
+          "description": "Wallet account used (BCA, Mandiri savings, or Cash)."
+        },
+        "categoryCode": {
+          "type": "string",
+          "description": "Short category identifier code (e.g. A-K or IN)."
+        },
+        "categoryName": {
+          "type": "string",
+          "description": "Human-readable category name."
+        },
+        "amount": {
+          "type": "integer",
+          "description": "Positive Rupiah amount."
+        },
+        "note": {
+          "type": "string",
+          "description": "Transaction note or item description."
+        },
+        "dateMillis": {
+          "type": "integer",
+          "description": "Transaction date as UTC/local epoch milliseconds."
+        },
+        "yearMonth": {
+          "type": "string",
+          "description": "Month key in YYYY-MM format (e.g. 2027-01)."
+        },
+        "year": {
+          "type": "integer",
+          "description": "4-digit calendar year."
+        },
+        "month": {
+          "type": "integer",
+          "description": "1-based calendar month (1..12)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "type",
+        "account",
+        "categoryCode",
+        "categoryName",
+        "amount",
+        "note",
+        "dateMillis",
+        "yearMonth",
+        "year",
+        "month",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BudgetCategory": {
+      "title": "BudgetCategory",
+      "description": "Monthly expense budget limit for a spending category.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the owner."
+        },
+        "code": {
+          "type": "string",
+          "description": "Short category code (e.g. A..K)."
+        },
+        "categoryName": {
+          "type": "string",
+          "description": "Category display name."
+        },
+        "monthlyLimit": {
+          "type": "integer",
+          "description": "Monthly budget limit in Rupiah."
+        },
+        "iconKey": {
+          "type": "string",
+          "description": "Icon identifier key for UI mapping."
+        },
+        "sortOrder": {
+          "type": "integer",
+          "description": "Display order index."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "code",
+        "categoryName",
+        "monthlyLimit",
+        "iconKey",
+        "sortOrder",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": {
+        "$ref": "#/entities/Transaction"
+      },
+      "description": "Per-user cashflow transaction ledger."
+    },
+    "/users/{userId}/budgets/{budgetId}": {
+      "schema": {
+        "$ref": "#/entities/BudgetCategory"
+      },
+      "description": "Per-user monthly category budget limits."
+    }
+  }
+}

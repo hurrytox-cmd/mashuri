@@ -1,0 +1,6 @@
+{
+  "name": "KasFlow",
+  "description": "Aplikasi pencatat keuangan pribadi, anggaran, dan rekap cashflow bulanan 2026-2027 untuk dompet BCA, Mandiri Tabungan, dan Cash.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
